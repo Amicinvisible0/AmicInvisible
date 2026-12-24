@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Teu Amic Invisible</title>
+<style>
+  body { margin:0; padding:24px; background:#102A43; color:#FFFFFF;
+         font-family:Courier New, serif; bold; text-align:center; }
+  button { font:inherit; font-size:1.3rem; margin:10px; padding:14px 28px;
+           border:2px solid #FFFFFF; border-radius:12px;
+           background:#102A43; color:#FFFFFF; cursor:pointer; }
+  .pista { display:none; max-width:500px; margin:24px auto; }
+  img { width:100%; border-radius:12px; }
+  iframe { border:0; border-radius:12px; }
+  small a { color:#FFFFFF; }
+</style>
+</head>
+<body>
+  <h1>✨ El Teu Amic Invisible ✨</h1>
+  <button onclick="mostra(1)">Pista 1</button>
+  <button onclick="mostra(2)">Pista 2</button>
+
+  <div class="pista" id="p1">
+    <img src="https://images.fineartamerica.com/images/artworkimages/medium/3/hogwarts-castle-at-night-chere-leonard.jpg">
+  </div>
+
+  <div class="pista" id="p2">
+    <p>Prem ▶ per escoltar la cançó</p>
+    <div id="canco"></div>
+  </div>
+
+<script>
+function mostra(n) {
+  document.getElementById('p1').style.display = n === 1 ? 'block' : 'none';
+  document.getElementById('p2').style.display = n === 2 ? 'block' : 'none';
+  // El reproductor es carrega a la pista 2 i s'atura en sortir-ne
+  document.getElementById('canco').innerHTML = n === 2
+    ? '<iframe src="https://open.spotify.com/embed/track/37RL76RihE21NoqSBHyzRU" width="100%" height="352" allow="autoplay; encrypted-media"></iframe>'
+    : '';
+}
+</script>
+</body>
+</html>
